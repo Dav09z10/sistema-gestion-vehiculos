@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteVehiculos" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="26cba96e-a699-4f2d-9631-5a62de5fa84e">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Titulo" mode="Opaque" forecolor="#2E86C1" fontName="Arial" fontSize="22" isBold="true"/>
+	<style name="Encabezado" mode="Opaque" forecolor="#154360" backcolor="#AED6F1" fontName="Arial" fontSize="12" isBold="true">
+		<box>
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#154360"/>
+		</box>
+	</style>
+	<style name="Detalle" mode="Opaque" fontName="Arial" fontSize="11">
+		<box>
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#D4E6F1"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+			<style backcolor="#D6EAF8"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 != 0]]></conditionExpression>
+			<style backcolor="#EBF5FB"/>
+		</conditionalStyle>
+	</style>
+	<style name="PiePagina" forecolor="#566573" fontName="Arial" fontSize="10"/>
+	<field name="marca" class="java.lang.String"/>
+	<field name="modelo" class="java.lang.Integer"/>
+	<field name="placa" class="java.lang.String"/>
+	<field name="color" class="java.lang.String"/>
+	<title>
+		<band height="50">
+			<staticText>
+				<reportElement style="Titulo" x="0" y="10" width="555" height="30" uuid="87198a81-d5a8-4841-b76f-030237664277"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[REPORTE DE VEHÍCULOS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30">
+			<staticText>
+				<reportElement style="Encabezado" x="0" y="0" width="120" height="30" uuid="e0e0aa72-ebf0-4aa9-b170-a1234b175acd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Marca]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Encabezado" x="120" y="0" width="120" height="30" uuid="f400b1e2-94d0-42d4-9b0c-4d0231fb14a9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Modelo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Encabezado" x="240" y="0" width="120" height="30" uuid="4ac2cc9a-d978-4306-a495-2785f4f6fc22"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Placa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Encabezado" x="360" y="0" width="120" height="30" uuid="aba9cb2a-ee13-4d12-8d6b-cbdfba190233"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Color]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25">
+			<textField>
+				<reportElement style="Detalle" x="0" y="0" width="120" height="25" uuid="4379ba57-6c98-4f44-bbde-1f28b95ac21d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detalle" x="120" y="0" width="120" height="25" uuid="b06a50b0-0089-451d-9f02-0ea11a1d69f3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{modelo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detalle" x="240" y="0" width="120" height="25" uuid="d6bdd8e1-f13c-4512-8527-831c39e6ea19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{placa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detalle" x="360" y="0" width="120" height="25" uuid="0aa05067-2847-47a4-b638-c804e0802af9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{color}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20">
+			<textField>
+				<reportElement style="PiePagina" x="0" y="0" width="555" height="20" uuid="e0cab7d0-f5c1-4e11-88b6-4a8090ab017a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

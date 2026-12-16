@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Tienda de Vehículos CHR</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f8fb; 
+            }
+            h1 {
+                margin-bottom: 20px;
+            }
+            .jsf-messages {
+                margin-top: 20px;
+                padding: 10px 20px;
+                background-color: #e9ffe9;
+                border-left: 5px solid #4CAF50;
+                color: #166b16;
+                border-radius: 5px;
+                font-size: 1.1em;
+                list-style-type: none !important;
+            }
+            .jsf-messages li {
+                list-style-type: none !important;
+                margin-left: 0 !important;
+                padding-left: 0 !important;
+            }
+            .panel-form {
+                margin-bottom: 20px;
+            }
+            .action-buttons-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            .action-buttons-grid h\:commandButton {
+                margin: 0;
+                flex: none;
+            }
+            @media (max-width: 600px) {
+                .action-buttons-grid {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <h1>Registro de Vehículos</h1>
+        
+        <h:form>
+            <h:panelGrid columns="2" styleClass="panel-form" style="margin-bottom: 10px;">
+                <h:outputLabel value="Marca:"/>
+                <h:inputText value="#{vehiculosController.vehiculo.marca}"/>
+                  
+                <h:outputLabel value="Placa:"/>
+                <h:inputText value="#{vehiculosController.vehiculo.placa}"/>
+                
+                <h:outputLabel value="Modelo:"/>
+                <h:inputText value="#{vehiculosController.vehiculo.modelo}"/>
+               
+                <h:outputLabel value="Color:"/>
+                <h:inputText value="#{vehiculosController.vehiculo.color}"/>
+            </h:panelGrid>
+            
+            <div class="action-buttons-grid">
+                <h:commandButton value="Insertar" 
+                                 action="#{vehiculosController.insertarVehiculo}"
+                                 style="padding: 5px 15px; background-color: #4CAF50; color: white; border: none;"/>
+                
+                <h:commandButton value="Notificar cantidad de carros" 
+                                 action="#{vehiculosController.notificarCantidadCarros}"
+                                 style="padding: 5px 15px; background-color: #9C27B0; color: white; border: none;"/>
+                
+                <h:commandButton value="Imprimir reporte completo" 
+                                 action="#{vehiculos.exportarReporteCompletoPDF()}"
+                                 style="padding: 5px 15px; background-color: #2196F3; color: white; border: none;"/>
+                
+                <h:commandButton value="Imprimir reporte solo Mazda" 
+                                 action="#{vehiculos.exportarReporteMazdaPDF()}"
+                                 style="padding: 5px 15px; background-color: #FF9800; color: white; border: none;"/>
+                
+                <h:commandButton value="Enviar reporte por correo" 
+                                 action="mail?faces-redirect=true"
+                                 style="padding: 5px 15px; background-color: #fff; color: #00BFAE; border: 2px solid #00BFAE;"/>
+                
+                <h:commandButton value="Registros" 
+                                 action="crudVehiculos?faces-redirect=true"
+                                 style="padding: 5px 15px; background-color: #607D8B; color: white; border: none;" />
+            </div>
+        
+            <h:messages globalOnly="true" layout="list" styleClass="jsf-messages"
+                        showSummary="true" showDetail="true"/>
+        </h:form>
+    </h:body>
+</html>

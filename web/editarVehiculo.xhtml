@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Editar Vehículo</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background-color: #f4f8fb;
+                margin: 0;
+                min-height: 100vh;
+            }
+            h1 {
+                margin-top: 35px;
+                color: #2196F3;
+                font-weight: 700;
+                text-align: center;
+                letter-spacing: .5px;
+            }
+            .form-edit {
+                margin: 30px auto 0 auto;
+                width: 360px;
+                padding: 28px 30px 18px 30px;
+                background: #fff;
+                border-radius: 13px;
+                box-shadow: 0 4px 18px 0 rgba(60,72,88,0.13), 0 1.5px 4px 0 rgba(60,72,88,0.08);
+                display: flex;
+                flex-direction: column;
+            }
+            .form-edit label, .form-edit h\:outputLabel {
+                margin-top: 10px;
+                color: #222;
+                font-weight: 500;
+            }
+            .form-edit input[type="text"], 
+            .form-edit input[type="number"], 
+            .form-edit h\:inputText {
+                width: 100%;
+                padding: 8px 9px;
+                margin-top: 4px;
+                box-sizing: border-box;
+                border-radius: 5px;
+                border: 1.5px solid #e0e4e8;
+                font-size: 1em;
+                background: #fafdff;
+                transition: border 0.2s;
+            }
+            .form-edit input[type="text"]:focus, 
+            .form-edit input[type="number"]:focus, 
+            .form-edit h\:inputText:focus {
+                border-color: #2196F3;
+                outline: none;
+                background: #fff;
+            }
+            .button-group {
+                margin-top: 24px;
+                display: flex;
+                justify-content: center;
+                gap: 18px;
+            }
+            .btn {
+                padding: 8px 22px;
+                border: none;
+                border-radius: 5px;
+                color: #fff;
+                font-weight: 600;
+                font-size: 1em;
+                cursor: pointer;
+                box-shadow: 0 2px 7px 0 rgba(60,72,88,0.07);
+                transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+            }
+            .btn-save {
+                background-color: #00BFAE;
+            }
+            .btn-save:hover {
+                background-color: #009e90;
+            }
+            .btn-cancel {
+                background-color: #607D8B;
+            }
+            .btn-cancel:hover {
+                background-color: #37474f;
+            }
+            .msg {
+                color: #f44336;
+                margin-top: 10px;
+                text-align: center;
+            }
+            .retornar-form {
+                display: flex;
+                justify-content: center;
+                margin-top: 26px;
+            }
+            .retornar-btn {
+                padding: 8px 28px;
+                background: #fff;
+                color: #00BFAE;
+                border: 2px solid #00BFAE;
+                border-radius: 5px;
+                font-weight: 600;
+                font-size: 1em;
+                cursor: pointer;
+                transition: background 0.18s, color 0.18s;
+            }
+            .retornar-btn:hover {
+                background: #00BFAE;
+                color: #fff;
+            }
+            @media (max-width: 440px) {
+                .form-edit {
+                    padding: 16px 5vw 12px 5vw;
+                    width: 96vw;
+                }
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <h1>Editar Vehículo</h1>
+        <h:form styleClass="form-edit">
+            <h:outputLabel value="Marca:"/>
+            <h:inputText value="#{crudController.vehiculoEditar.marca}" required="true" requiredMessage="La marca es obligatoria"/>
+
+            <h:outputLabel value="Placa:"/>
+            <h:inputText value="#{crudController.vehiculoEditar.placa}" required="true" requiredMessage="La placa es obligatoria"/>
+
+            <h:outputLabel value="Modelo:"/>
+            <h:inputText value="#{crudController.vehiculoEditar.modelo}" required="true" requiredMessage="El modelo es obligatorio"/>
+
+            <h:outputLabel value="Color:"/>
+            <h:inputText value="#{crudController.vehiculoEditar.color}" required="true" requiredMessage="El color es obligatorio"/>
+
+            <div class="button-group">
+                <h:commandButton value="Guardar cambios" 
+                                 action="#{crudController.actualizarVehiculo}" 
+                                 styleClass="btn btn-save"/>
+                <h:commandButton value="Cancelar" 
+                                 action="crudVehiculos?faces-redirect=true" 
+                                 immediate="true"
+                                 styleClass="btn btn-cancel"/>
+            </div>
+            <h:messages showDetail="true" styleClass="msg"/>
+        </h:form>
+        <div class="retornar-form">
+            <h:form>
+                <h:commandButton value="Retornar" action="index?faces-redirect=true" immediate="true" styleClass="retornar-btn"/>
+            </h:form>
+        </div>
+    </h:body>
+</html>
