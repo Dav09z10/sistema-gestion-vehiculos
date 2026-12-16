@@ -76,11 +76,21 @@ public class Mail {
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.port", "587");
+        props.put("mail.smtp.host", requiredEnvironmentVariable("MAIL_SMTP_HOST"));
 
-        String correoEmisor = "dbrayher@gmail.com";
-        String claveEmisor = "wghp krlc aizp fohy";
+        String puerto = requiredEnvironmentVariable("MAIL_SMTP_PORT");
+        try {
+            int numeroPuerto = Integer.parseInt(puerto);
+            if (numeroPuerto < 1 || numeroPuerto > 65535) {
+                throw new IllegalStateException("MAIL_SMTP_PORT must be between 1 and 65535.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException("MAIL_SMTP_PORT must be a valid port number.", e);
+        }
+        props.put("mail.smtp.port", puerto);
+
+        final String correoEmisor = requiredEnvironmentVariable("MAIL_SMTP_USERNAME");
+        final String claveEmisor = requiredEnvironmentVariable("MAIL_SMTP_PASSWORD");
 
         Session session = Session.getInstance(props, new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
@@ -115,6 +125,14 @@ public class Mail {
         message.setContent(multipart);
 
         Transport.send(message);
+    }
+
+    private String requiredEnvironmentVariable(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException("Required environment variable is not configured: " + name);
+        }
+        return value.trim();
     }
 
 }
